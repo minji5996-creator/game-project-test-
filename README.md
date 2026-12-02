@@ -129,4 +129,4 @@ JSON 원본 해시는 줄바꿈을 LF로 통일해 계산하므로 Windows와 Li
 
 기존 저장 파일은 이어서 플레이할 수 있지만, 온라인 등록 없이 시작한 이전 모험은 순위에 올릴 수 없습니다. 웹에서 새 모험을 시작해 이름을 등록하세요. 단일 HTML은 오프라인으로 플레이하고 온라인 점수 등록은 제공하지 않습니다.
 
-2026-12-02 배포는 `promrecord1-6093s-projects` 팀의 `lumia-magic-academy` 프로젝트를 사용합니다. 기존 Git 저장소를 이 Vercel 계정에 연결할 권한이 없어 검증한 `dist/`와 `api/academy.js`를 직접 배포했습니다. 이 프로젝트의 Git 자동 배포는 연결되지 않은 상태입니다.
+배포는 `promrecord1-6093s-projects` 팀의 `lumia-magic-academy` 프로젝트를 사용합니다. 기존 Git 저장소를 이 Vercel 계정에 자동 연결할 권한이 없어, 작은 배포 진입점과 `api/academy.js`를 전송하고 배포 서버에서 공개 Git 커밋을 받아 빌드합니다. `scripts/build-public-source.mjs`는 `LUMIA_SOURCE_COMMIT`에 지정한 전체 커밋 SHA만 가져와 설치·테스트·빌드합니다. 이 프로젝트의 Git 자동 배포는 연결되지 않은 상태입니다.
