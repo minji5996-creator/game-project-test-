@@ -1,0 +1,1 @@
+export function normalizeRecord(value){if(!value||!/^[-0-9a-f]{36}$/i.test(value.runId)||!/^[0-9a-f]{64}$/.test(value.token))return null;return {runId:value.runId,token:value.token,name:String(value.name||'').slice(0,12),registered:!!value.registered,submitted:!!value.submitted,report:value.report??null};}

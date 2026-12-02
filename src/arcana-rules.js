@@ -1,3 +1,4 @@
+import {normalizeRecord} from './record-data.js';
 import {normalizeAppearance} from './appearance-config.js';
 // Combat rules are independent of rendering and have deterministic, inspectable turns.
 export const elements={fire:{name:'불꽃',icon:'✹',color:'#e79a76',strong:'earth',weak:'water'},water:{name:'물결',icon:'❋',color:'#79b8d6',strong:'fire',weak:'earth'},earth:{name:'숲결',icon:'❦',color:'#94b98a',strong:'water',weak:'fire'}};
@@ -35,5 +36,5 @@ export function normalizeSave(value){
  const p=newPlayer(value.player.element,value.player.name,value.player.appearance),num=(v,min,max,fallback)=>Number.isFinite(v)?Math.max(min,Math.min(max,Math.floor(v))):fallback;
  for(const [key,max]of [['level',20],['xp',10000],['gold',9999],['potions',99],['ethers',99]])p[key]=num(value.player[key],key==='level'?1:0,max,p[key]);p.hp=num(value.player.hp,1,maxHP(p),maxHP(p));p.mp=num(value.player.mp,0,maxMP(p),maxMP(p));
  const position=Array.isArray(value.position)&&value.position.length===2&&value.position.every(Number.isFinite)?value.position:[0,11];
- return {version:1,stage:value.stage,player:p,defeated:[...new Set((Array.isArray(value.defeated)?value.defeated:[]).filter(id=>creatures[id]))],collected:[...new Set((Array.isArray(value.collected)?value.collected:[]).filter(id=>/^herb[1-3]$/.test(id)))],sideDone:!!value.sideDone,position};
+ return {version:1,record:normalizeRecord(value.record),stats:{turns:num(value.stats?.turns,0,10000,0),rescues:num(value.stats?.rescues,0,1000,0)},stage:value.stage,player:p,defeated:[...new Set((Array.isArray(value.defeated)?value.defeated:[]).filter(id=>creatures[id]))],collected:[...new Set((Array.isArray(value.collected)?value.collected:[]).filter(id=>/^herb[1-3]$/.test(id)))],sideDone:!!value.sideDone,position};
 }
